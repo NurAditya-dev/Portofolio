@@ -15,11 +15,18 @@
 
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/skyline.css">
 </head>
 <body>
 
   <!-- Ambient background elements -->
-  <div class="bg-grid"></div>
+  <div class="nyc-scene" aria-hidden="true">
+    <div class="nyc-view">
+      <div class="nyc-bank"></div>
+      <div class="nyc-river"><canvas class="nyc-water"></canvas></div>
+      <canvas class="nyc-bridge" width="700" height="236"></canvas>
+    </div>
+  </div>
   <div class="mouse-spotlight"></div>
 
   <!-- =================================================================
@@ -626,5 +633,6 @@
 
   <!-- Main JavaScript File -->
   <script src="js/main.js"></script>
+  <script src="js/skyline.js" defer></script>
 </body>
 </html>
