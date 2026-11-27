@@ -18,17 +18,17 @@ const PROJECTS_DATA = [
     category: 'webapp',
     categoryName: 'Web App',
     badgeText: 'LIVE APP',
-    shortDesc: 'Interactive cryptocurrency market tracking web application with live prices, 24h volume, and market capitalization powered by CoinGecko API.',
-    fullDesc: 'A responsive cryptocurrency market tracking dashboard built with React.js using component-based architecture. It integrates the CoinGecko API to dynamically stream live coin prices, 24-hour percentage changes, and market capitalization with auto-updating metrics. Developed with structured AI-assisted workflows (Prompt Engineering) for efficient refactoring, CSS styling, and debugging.',
-    tags: ['React.js', 'CSS', 'CoinGecko API', 'Git', 'RESTful API', 'Responsive UI'],
-    image: 'assets/images/crypto-market-demo.png',
+    shortDesc: 'Tracks live crypto prices with CoinGecko and supports Google sign-in via Supabase Auth and Google Cloud OAuth. User data is stored in Supabase.',
+    fullDesc: 'A responsive React dashboard for tracking crypto prices and 24-hour market changes. Sign in with Google to access your personal watchlist, price alerts, and portfolio.',
+    tags: ['React.js', 'CoinGecko API', 'Supabase', 'Google Cloud OAuth', 'CSS'],
+    image: 'assets/images/crypto-market-desktop-demo.png',
+    portraitImage: true,
     github: 'https://github.com/NurAditya-dev/crypto-track-market',
     demo: 'https://crypto-track-market.vercel.app/',
     highlights: [
-      'Built an interactive crypto market tracker using React.js with component-based architecture.',
-      'Integrated CoinGecko API to dynamically display crypto price trends, 24h volume, and market capitalization (auto-updated).',
-      'Applied structured AI-Assisted Development (Prompt Engineering) for code refactoring, CSS optimization, and debugging efficiency.',
-      'Designed responsive user interface ensuring optimal accessibility across mobile and desktop devices.'
+      'CoinGecko API provides live prices, 24-hour changes, and market capitalization.',
+      'Google sign-in uses Supabase Auth and Google Cloud OAuth.',
+      'The Supabase database stores user data.'
     ]
   },
   {
@@ -124,7 +124,7 @@ const CERTIFICATIONS_DATA = [
 
 const COMMAND_ACTIONS = [
   { id: 'nav-about', label: 'Go to About / Bio (Nur Aditya Saputra)', group: 'Navigation', icon: 'user', action: () => scrollToSection('about') },
-  { id: 'nav-projects-dashboard', label: 'Crypto Market Tracking Dashboard (React.js, CoinGecko API)', group: 'Projects', icon: 'folder-git-2', action: () => { scrollToSection('projects'); openProjectModal('crypto-market'); } },
+  { id: 'nav-projects-dashboard', label: 'Crypto Market Tracking Dashboard (React.js, CoinGecko API)', group: 'Projects', icon: 'folder-git-2', action: () => { scrollToSection('projects'); openProjectModal('crypto-dashboard'); } },
   { id: 'nav-projects-uangku', label: 'UangKu — Student Personal Finance Tracker (Offline App · ~5 MB)', group: 'Projects', icon: 'folder-git-2', action: () => { scrollToSection('projects'); openProjectModal('catatan-keuangan'); } },
   { id: 'nav-projects', label: 'Go to Featured Projects Section', group: 'Navigation', icon: 'folder-git-2', action: () => scrollToSection('projects') },
   { id: 'nav-experience', label: 'Work Experience: Basketball Event Committee', group: 'Experience', icon: 'briefcase', action: () => { scrollToSection('experience'); document.querySelector('[data-tab="experience"]')?.click(); } },
@@ -363,7 +363,7 @@ function initProjectsGrid() {
       </div>
       
       <div class="project-preview" onclick="openProjectImageModal('${proj.id}')" title="Click to view full screenshot" style="cursor:zoom-in;">
-        <div class="project-image-box">
+        <div class="project-image-box${proj.portraitImage ? ' project-image-portrait' : ''}">
           <span class="${indicatorClass}">${proj.badgeText || (proj.demo ? 'LIVE APP' : 'APP')}</span>
           <img src="${proj.image}" alt="${proj.title}" loading="lazy">
           <div class="project-view-overlay">
@@ -608,10 +608,10 @@ function initModals() {
   });
 }
 
-let currentActiveProjectId = 'crypto-market';
+let currentActiveProjectId = PROJECTS_DATA[0].id;
 
 function openProjectImageModal(projectId) {
-  const targetId = projectId || currentActiveProjectId || 'crypto-market';
+  const targetId = projectId || currentActiveProjectId;
   const proj = PROJECTS_DATA.find(p => p.id === targetId) || PROJECTS_DATA[0];
   const modal = document.getElementById('project-image-modal');
   if (!modal || !proj) return;
@@ -631,6 +631,7 @@ function openProjectImageModal(projectId) {
 
   if (titleEl) titleEl.textContent = proj.title;
   if (subtitleEl) subtitleEl.textContent = `${proj.categoryName} Screenshot · ${proj.tags.slice(0, 3).join(', ')}`;
+  modal.classList.toggle('project-image-modal-portrait', Boolean(proj.portraitImage));
   if (linkEl) linkEl.href = proj.image;
   if (imgEl) {
     imgEl.src = proj.image;
@@ -662,6 +663,7 @@ function openProjectImageModal(projectId) {
   }
 
   modal.classList.add('active');
+  modal.querySelector('.modal-body').scrollTop = 0;
   document.body.style.overflow = 'hidden';
   initLucideIcons();
 }
@@ -699,9 +701,10 @@ function openProjectModal(projectId) {
   if (descEl) descEl.textContent = proj.fullDesc;
 
   if (bannerEl) {
+    bannerEl.classList.toggle('project-image-portrait', Boolean(proj.portraitImage));
     bannerEl.innerHTML = `
       <div onclick="openProjectImageModal('${proj.id}')" title="Click to view full image in high resolution" style="display:block; width:100%; cursor:zoom-in;">
-        <img src="${proj.image}" alt="${proj.title}" style="width:100%; max-height:420px; object-fit:contain; display:block;">
+        <img src="${proj.image}" alt="${proj.title}" style="max-height:420px;">
       </div>
     `;
   }
@@ -830,10 +833,10 @@ Optimizing development workflows with AI-assisted engineering (Prompt Engineerin
 
     projects: `Featured Projects:
 [01] Crypto Market Tracking Dashboard (Web App)
-  - Tech Stack  : React.js, CSS, CoinGecko API, Git
+  - Tech Stack  : ${PROJECTS_DATA[0].tags.join(', ')}
   - Live Demo   : https://crypto-track-market.vercel.app/
   - Repository  : https://github.com/NurAditya-dev/crypto-track-market
-  - Description : Live crypto tracker featuring real-time prices, 24h volume, and market cap auto-updates.
+  - Description : ${PROJECTS_DATA[0].shortDesc}
 
 [02] UangKu — Personal Finance Tracker (Application)
   - Tech Stack  : JavaScript (ES6+), PWA, Android APK (~5 MB), LocalStorage, CSS3

@@ -1639,6 +1639,17 @@ img {
   display: block;
 }
 
+.project-image-box.project-image-portrait img,
+.modal-banner.project-image-portrait img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.modal-banner.project-image-portrait img {
+  height: min(40vh, 320px);
+}
+
 .modal-desc {
   font-size: 0.92rem;
   color: var(--text-secondary);
@@ -1695,6 +1706,22 @@ img {
   max-height: 60vh;
   object-fit: contain;
   display: block;
+}
+
+#project-image-modal-img {
+  max-height: 70vh;
+}
+
+.project-image-modal-portrait .cert-full-image-wrapper {
+  flex-shrink: 0;
+}
+
+.project-image-modal-portrait #project-image-modal-link {
+  width: 100%;
+}
+
+.project-image-modal-portrait #project-image-modal-img {
+  max-height: none;
 }
 
 .cert-details-meta {
