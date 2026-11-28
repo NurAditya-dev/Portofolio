@@ -50,6 +50,24 @@ const PROJECTS_DATA = [
       '100% Offline-First: Stores transactions locally using LocalStorage without needing internet or mobile data.',
       'Charts & Privacy: Interactive cashflow graphs and a balance toggle for privacy in public spaces.'
     ]
+  },
+  {
+    id: 'pintas',
+    number: '03',
+    title: 'Pintas - URL Shortener',
+    category: 'webapp',
+    categoryName: 'Web App',
+    badgeText: 'LIVE APP',
+    shortDesc: 'Shorten links, set an optional expiry date, and track clicks by country, device, and browser.',
+    fullDesc: 'Create short links from the dashboard or API. Each link has a report showing daily clicks over the last 7 or 30 days.',
+    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Upstash Redis'],
+    image: 'assets/images/pintas-url-shortener-demo.png',
+    github: 'https://github.com/NurAditya-dev/URL-Shortener',
+    demo: 'https://url-shortener-gue.vercel.app/',
+    highlights: [
+      'Keep links active indefinitely or let them expire after 1, 7, or 30 days.',
+      'Redis caches redirect destinations. PostgreSQL stores links and click history.'
+    ]
   }
 ];
 
@@ -126,6 +144,7 @@ const COMMAND_ACTIONS = [
   { id: 'nav-about', label: 'Go to About / Bio (Nur Aditya Saputra)', group: 'Navigation', icon: 'user', action: () => scrollToSection('about') },
   { id: 'nav-projects-dashboard', label: 'Crypto Market Tracking Dashboard (React.js, CoinGecko API)', group: 'Projects', icon: 'folder-git-2', action: () => { scrollToSection('projects'); openProjectModal('crypto-dashboard'); } },
   { id: 'nav-projects-uangku', label: 'UangKu — Student Personal Finance Tracker (Offline App · ~5 MB)', group: 'Projects', icon: 'folder-git-2', action: () => { scrollToSection('projects'); openProjectModal('catatan-keuangan'); } },
+  { id: 'nav-projects-pintas', label: 'Pintas — URL Shortener', group: 'Projects', icon: 'folder-git-2', action: () => { scrollToSection('projects'); openProjectModal('pintas'); } },
   { id: 'nav-projects', label: 'Go to Featured Projects Section', group: 'Navigation', icon: 'folder-git-2', action: () => scrollToSection('projects') },
   { id: 'nav-experience', label: 'Work Experience: Basketball Event Committee', group: 'Experience', icon: 'briefcase', action: () => { scrollToSection('experience'); document.querySelector('[data-tab="experience"]')?.click(); } },
   { id: 'nav-education-unesa', label: 'Education: Universitas Negeri Surabaya (UNESA) D4', group: 'Education', icon: 'graduation-cap', action: () => { scrollToSection('experience'); document.querySelector('[data-tab="education"]')?.click(); } },
@@ -832,17 +851,11 @@ Logical thinking & analytical problem solving sharpened through OSN Informatics.
 Optimizing development workflows with AI-assisted engineering (Prompt Engineering).`,
 
     projects: `Featured Projects:
-[01] Crypto Market Tracking Dashboard (Web App)
-  - Tech Stack  : ${PROJECTS_DATA[0].tags.join(', ')}
-  - Live Demo   : https://crypto-track-market.vercel.app/
-  - Repository  : https://github.com/NurAditya-dev/crypto-track-market
-  - Description : ${PROJECTS_DATA[0].shortDesc}
-
-[02] UangKu — Personal Finance Tracker (Application)
-  - Tech Stack  : JavaScript (ES6+), PWA, Android APK (~5 MB), LocalStorage, CSS3
-  - Live Demo   : Demo tidak tersedia (Offline-First App / Standalone APK)
-  - Repository  : https://github.com/NurAditya-dev/Catatan-Keuangan
-  - Description : Ultra-light (~5 MB) offline student budgeting app used by myself and campus peers.
+${PROJECTS_DATA.map(project => `[${project.number}] ${project.title} (${project.categoryName})
+  - Tech Stack  : ${project.tags.join(', ')}
+  - Live Demo   : ${project.demo || 'Demo tidak tersedia (Offline-First App / Standalone APK)'}
+  - Repository  : ${project.github}
+  - Description : ${project.shortDesc}`).join('\n\n')}
 
 Type 'live' to open the crypto demo or 'repo' to browse all GitHub repositories!`,
 
