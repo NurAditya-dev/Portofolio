@@ -134,6 +134,7 @@ const TIMELINE_DATA = {
 const CERTIFICATIONS_DATA = [
   {
     id: 'kartika-2026',
+    category: 'competition',
     title: 'Kartika Cyber Hackathon 2026',
     nativeTitle: '1120 Team',
     issuer: 'PUSSIBERAD TNI AD & CODEPOLITAN',
@@ -152,6 +153,7 @@ const CERTIFICATIONS_DATA = [
   },
   {
     id: 'gemini-university',
+    category: 'certification',
     title: 'Gemini Certified University Student',
     nativeTitle: 'Siswa Tersertifikasi Gemini - Universitas',
     issuer: 'Google for Education / Gemini University',
@@ -180,7 +182,12 @@ const COMMAND_ACTIONS = [
   { id: 'nav-education-sma', label: 'Education: SMA Negeri 1 Ketanggungan', group: 'Education', icon: 'graduation-cap', action: () => { scrollToSection('experience'); document.querySelector('[data-tab="education"]')?.click(); } },
   { id: 'nav-olympiad', label: 'Olympiad: National Science Olympiad (OSN) in Informatics', group: 'Honors', icon: 'award', action: () => { scrollToSection('experience'); document.querySelector('[data-tab="olympiad"]')?.click(); } },
   { id: 'nav-certifications', label: 'Certifications & Competitions', group: 'Certifications', icon: 'award', action: () => scrollToSection('certifications') },
-  { id: 'nav-kartika', label: 'Kartika Cyber Hackathon 2026 · CogniShield (1120 Team)', group: 'Certifications', icon: 'award', action: () => scrollToSection('kartika-2026') },
+  { id: 'nav-kartika', label: 'Kartika Cyber Hackathon 2026 · CogniShield (1120 Team)', group: 'Certifications', icon: 'award', action: () => {
+    if (document.getElementById('kartika-2026')?.hidden) {
+      document.querySelector('#certifications [data-filter="competition"]').click();
+    }
+    scrollToSection('kartika-2026');
+  } },
   { id: 'nav-skills', label: 'Technical Skills & Arsenal', group: 'Skills', icon: 'cpu', action: () => scrollToSection('skills') },
   { id: 'nav-terminal', label: 'Open Developer Terminal (Interactive CLI)', group: 'Navigation', icon: 'terminal', action: () => scrollToSection('terminal') },
   { id: 'nav-contact', label: 'Contact Information (Email, Location, GitHub)', group: 'Contact', icon: 'mail', action: () => scrollToSection('contact') },
@@ -458,7 +465,7 @@ function initProjectsGrid() {
 }
 
 function initProjectFilter() {
-  const filterBtns = document.querySelectorAll('.filter-btn');
+  const filterBtns = document.querySelectorAll('#projects .filter-btn');
   const cards = document.querySelectorAll('.project-card');
 
   filterBtns.forEach(btn => {
@@ -549,6 +556,7 @@ function initCertifications() {
     const card = document.createElement('div');
     card.className = 'certificate-card';
     card.id = cert.id;
+    card.dataset.category = cert.category;
 
     const previewAction = cert.pdf
       ? `href="${cert.pdf}" target="_blank" rel="noopener"`
@@ -598,6 +606,20 @@ function initCertifications() {
     `;
 
     container.appendChild(card);
+  });
+
+  const filters = document.querySelectorAll('#certifications .filter-btn');
+  filters.forEach(button => {
+    button.addEventListener('click', () => {
+      const category = button.dataset.filter;
+      for (const card of container.children) {
+        card.hidden = category !== 'all' && card.dataset.category !== category;
+      }
+      for (const filter of filters) {
+        filter.classList.toggle('active', filter === button);
+        filter.setAttribute('aria-pressed', String(filter === button));
+      }
+    });
   });
 
   initLucideIcons();

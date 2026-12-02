@@ -901,6 +901,13 @@ img {
   overflow: hidden;
 }
 
+.certificate-card[hidden] { display: none; }
+
+#certifications .filter-tabs {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
 .certificate-card:hover {
   border-color: var(--border-medium);
   box-shadow: var(--shadow-float);
