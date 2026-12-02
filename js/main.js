@@ -34,7 +34,7 @@ const PROJECTS_DATA = [
   {
     id: 'catatan-keuangan',
     number: '02',
-    title: 'UangKu — Personal Finance Tracker',
+    title: 'UangKu - Personal Finance Tracker',
     category: 'app',
     categoryName: 'Application',
     badgeText: 'OFFLINE APP',
@@ -108,6 +108,16 @@ const TIMELINE_DATA = {
   ],
   olympiad: [
     {
+      role: 'Kartika Cyber Hackathon 2026',
+      company: 'Participant · 1120 Team',
+      period: 'November 2026',
+      desc: 'I participated with 1120 Team in the hackathon organized by PUSSIBERAD TNI AD and CODEPOLITAN.',
+      points: [
+        'Our team submitted CogniShield to analyze Indonesian social media posts for signs of coordinated messaging.',
+        'Certificate of participation issued on 24 November 2026 (CPCP-CM/2026/XI/0490).'
+      ]
+    },
+    {
       role: 'National Science Olympiad (OSN) in Informatics',
       company: 'Regency/City Level Participant (Tingkat Kabupaten/Kota)',
       period: 'SMA Negeri 1 Ketanggungan',
@@ -123,6 +133,24 @@ const TIMELINE_DATA = {
 
 const CERTIFICATIONS_DATA = [
   {
+    id: 'kartika-2026',
+    title: 'Kartika Cyber Hackathon 2026',
+    nativeTitle: '1120 Team',
+    issuer: 'PUSSIBERAD TNI AD & CODEPOLITAN',
+    issuedDate: '24 November 2026',
+    image: 'assets/images/kartika-cyber-hackathon-2026.jpg',
+    pdf: 'assets/certificates/kartika-cyber-hackathon-2026.pdf',
+    repository: 'https://github.com/NurAditya-dev/CogniShield',
+    credentialType: 'Participant',
+    badgeText: 'CPCP-CM/2026/XI/0490',
+    desc: 'Our team submitted CogniShield, a tool for analyzing Indonesian social media posts. It highlights language that signals provocation, false urgency, or conspiracy framing and compares wording across posts to flag possible coordinated campaigns.',
+    points: [
+      'We built a text analyzer that recognizes common Indonesian slang and shows which words contributed to a post’s risk score.',
+      'As 1120 Team, we brought the scoring and comparison tools together in one dashboard and included sample posts so visitors could try both.',
+      'An interactive heatmap lets readers spot posts with similar wording and inspect the pairs for signs of a coordinated campaign.'
+    ]
+  },
+  {
     id: 'gemini-university',
     title: 'Gemini Certified University Student',
     nativeTitle: 'Siswa Tersertifikasi Gemini - Universitas',
@@ -130,6 +158,7 @@ const CERTIFICATIONS_DATA = [
     issuedDate: '17 October 2026',
     validUntil: '17 October 2029',
     image: 'assets/images/gemini-certificate.jpg',
+    credentialType: 'Verified Credential',
     badgeText: 'Google for Education',
     desc: 'Demonstrated fundamental knowledge, practical skills, and competencies required to utilize Google AI (Gemini) effectively within educational and development environments.',
     points: [
@@ -143,22 +172,22 @@ const CERTIFICATIONS_DATA = [
 const COMMAND_ACTIONS = [
   { id: 'nav-about', label: 'Go to About / Bio (Nur Aditya Saputra)', group: 'Navigation', icon: 'user', action: () => scrollToSection('about') },
   { id: 'nav-projects-dashboard', label: 'Crypto Market Tracking Dashboard (React.js, CoinGecko API)', group: 'Projects', icon: 'folder-git-2', action: () => { scrollToSection('projects'); openProjectModal('crypto-dashboard'); } },
-  { id: 'nav-projects-uangku', label: 'UangKu — Student Personal Finance Tracker (Offline App · ~5 MB)', group: 'Projects', icon: 'folder-git-2', action: () => { scrollToSection('projects'); openProjectModal('catatan-keuangan'); } },
-  { id: 'nav-projects-pintas', label: 'Pintas — URL Shortener', group: 'Projects', icon: 'folder-git-2', action: () => { scrollToSection('projects'); openProjectModal('pintas'); } },
+  { id: 'nav-projects-uangku', label: 'UangKu - Student Personal Finance Tracker (Offline App · ~5 MB)', group: 'Projects', icon: 'folder-git-2', action: () => { scrollToSection('projects'); openProjectModal('catatan-keuangan'); } },
+  { id: 'nav-projects-pintas', label: 'Pintas - URL Shortener', group: 'Projects', icon: 'folder-git-2', action: () => { scrollToSection('projects'); openProjectModal('pintas'); } },
   { id: 'nav-projects', label: 'Go to Featured Projects Section', group: 'Navigation', icon: 'folder-git-2', action: () => scrollToSection('projects') },
   { id: 'nav-experience', label: 'Work Experience: Basketball Event Committee', group: 'Experience', icon: 'briefcase', action: () => { scrollToSection('experience'); document.querySelector('[data-tab="experience"]')?.click(); } },
   { id: 'nav-education-unesa', label: 'Education: Universitas Negeri Surabaya (UNESA) D4', group: 'Education', icon: 'graduation-cap', action: () => { scrollToSection('experience'); document.querySelector('[data-tab="education"]')?.click(); } },
   { id: 'nav-education-sma', label: 'Education: SMA Negeri 1 Ketanggungan', group: 'Education', icon: 'graduation-cap', action: () => { scrollToSection('experience'); document.querySelector('[data-tab="education"]')?.click(); } },
   { id: 'nav-olympiad', label: 'Olympiad: National Science Olympiad (OSN) in Informatics', group: 'Honors', icon: 'award', action: () => { scrollToSection('experience'); document.querySelector('[data-tab="olympiad"]')?.click(); } },
-  { id: 'nav-certifications', label: 'Certifications: Gemini Certified University Student (Google)', group: 'Certifications', icon: 'award', action: () => scrollToSection('certifications') },
-  { id: 'nav-skills', label: 'Technical Skills & Arsenal (React.js, APIs, Tools)', group: 'Skills', icon: 'cpu', action: () => scrollToSection('skills') },
+  { id: 'nav-certifications', label: 'Certifications & Competitions', group: 'Certifications', icon: 'award', action: () => scrollToSection('certifications') },
+  { id: 'nav-kartika', label: 'Kartika Cyber Hackathon 2026 · CogniShield (1120 Team)', group: 'Certifications', icon: 'award', action: () => scrollToSection('kartika-2026') },
+  { id: 'nav-skills', label: 'Technical Skills & Arsenal', group: 'Skills', icon: 'cpu', action: () => scrollToSection('skills') },
   { id: 'nav-terminal', label: 'Open Developer Terminal (Interactive CLI)', group: 'Navigation', icon: 'terminal', action: () => scrollToSection('terminal') },
-  { id: 'nav-contact', label: 'Contact Information (Email, Phone, WhatsApp)', group: 'Contact', icon: 'mail', action: () => scrollToSection('contact') },
+  { id: 'nav-contact', label: 'Contact Information (Email, Location, GitHub)', group: 'Contact', icon: 'mail', action: () => scrollToSection('contact') },
   { id: 'act-live-demo', label: 'Open Live Crypto App Demo (Vercel)', group: 'Quick Actions', icon: 'external-link', shortcut: 'D', action: () => window.open('https://crypto-track-market.vercel.app/', '_blank') },
   { id: 'act-catatan-keuangan-repo', label: 'Open Catatan Keuangan Repository (GitHub)', group: 'Quick Actions', icon: 'github', action: () => window.open('https://github.com/NurAditya-dev/Catatan-Keuangan', '_blank') },
   { id: 'act-cert', label: 'View Full Gemini Certificate (Lightbox)', group: 'Quick Actions', icon: 'award', shortcut: 'C', action: () => openCertificateModal() },
   { id: 'act-copy-email', label: 'Copy Email Address (nuradityasptra10@gmail.com)', group: 'Quick Actions', icon: 'copy', shortcut: 'E', action: () => copyEmailToClipboard() },
-  { id: 'act-copy-phone', label: 'Copy Phone / WhatsApp (0812-2569-2403)', group: 'Quick Actions', icon: 'phone', shortcut: 'P', action: () => copyPhoneToClipboard() },
   { id: 'act-theme', label: 'Toggle Light / Dark Mode', group: 'Quick Actions', icon: 'sun-moon', shortcut: 'T', action: () => toggleTheme() },
   { id: 'act-github', label: 'Visit GitHub Repositories (NurAditya-dev)', group: 'Social', icon: 'github', action: () => window.open('https://github.com/NurAditya-dev?tab=repositories', '_blank') }
 ];
@@ -219,7 +248,7 @@ function applyTheme(theme, notify = true) {
   localStorage.setItem('portfolio-theme', theme);
 
   if (notify) {
-    showToast(`Switched to ${theme === 'dark' ? 'Dark' : 'Light'} theme`);
+    showToast(`Switched to ${theme === 'dark' ? 'Dark' : 'Light'} theme`, 'theme-toast');
   }
 }
 
@@ -519,28 +548,33 @@ function initCertifications() {
   CERTIFICATIONS_DATA.forEach(cert => {
     const card = document.createElement('div');
     card.className = 'certificate-card';
+    card.id = cert.id;
 
-    const pointsHtml = cert.points.map(p => `<li>${p}</li>`).join('');
+    const previewAction = cert.pdf
+      ? `href="${cert.pdf}" target="_blank" rel="noopener"`
+      : 'type="button" onclick="openCertificateModal()"';
+    const previewTag = cert.pdf ? 'a' : 'button';
+    const previewLabel = cert.pdf ? 'View Certificate (PDF)' : 'View Full Certificate';
 
     card.innerHTML = `
-      <div class="cert-thumb-wrapper" onclick="openCertificateModal()" title="Click to view full certificate">
+      <${previewTag} class="cert-thumb-wrapper" ${previewAction} aria-label="${previewLabel} - ${cert.title}">
         <img src="${cert.image}" alt="${cert.title} Certificate" class="cert-thumb-img">
-        <div class="cert-thumb-overlay">
+        <span class="cert-thumb-overlay">
           <i data-lucide="zoom-in" style="width:20px;height:20px;"></i>
-          <span>Enlarge Certificate</span>
-        </div>
-      </div>
+          <span>${previewLabel}</span>
+        </span>
+      </${previewTag}>
 
       <div class="cert-details">
         <div class="cert-badge-row">
           <span class="cert-badge status-valid">
-            <i data-lucide="check-circle" style="width:12px;height:12px;"></i> Verified Credential
+            <i data-lucide="award" style="width:12px;height:12px;"></i> ${cert.credentialType}
           </span>
           <span class="cert-badge">
             <i data-lucide="shield" style="width:12px;height:12px;"></i> ${cert.badgeText}
           </span>
           <span class="cert-badge">
-            <i data-lucide="calendar" style="width:12px;height:12px;"></i> Valid: ${cert.issuedDate} – ${cert.validUntil}
+            <i data-lucide="calendar" style="width:12px;height:12px;"></i> ${cert.validUntil ? `Valid: ${cert.issuedDate} – ${cert.validUntil}` : cert.issuedDate}
           </span>
         </div>
 
@@ -548,18 +582,16 @@ function initCertifications() {
         <div class="cert-issuer">${cert.nativeTitle} · ${cert.issuer}</div>
         <p class="cert-desc">${cert.desc}</p>
 
-        <ul class="timeline-points">
-          ${pointsHtml}
-        </ul>
+        ${cert.points ? `<ul class="timeline-points">${cert.points.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}
 
         <div class="cert-actions">
-          <button class="btn btn-primary btn-sm" onclick="openCertificateModal()">
+          <${previewTag} class="btn btn-primary btn-sm" ${previewAction}>
             <i data-lucide="zoom-in" style="width:14px;height:14px;"></i>
-            <span>View Full Certificate</span>
-          </button>
-          <a href="${cert.image}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+            <span>${previewLabel}</span>
+          </${previewTag}>
+          <a href="${cert.repository || cert.image}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
             <i data-lucide="external-link" style="width:14px;height:14px;"></i>
-            <span>Open High-Res File</span>
+            <span>${cert.repository ? 'CogniShield on GitHub' : 'Open High-Res File'}</span>
           </a>
         </div>
       </div>
@@ -831,7 +863,7 @@ function initInteractiveTerminal() {
     help: `Available interactive commands:
   - about       : Brief overview of my background & focus
   - projects    : Details on featured web & app projects
-  - cert        : View Gemini certification & credentials
+  - cert        : List certificates and competition entries
   - skills      : Core technical capabilities and stack
   - edu         : Formal education background (UNESA & SMA)
   - olympiad    : National Science Olympiad (OSN) in Informatics
@@ -859,19 +891,18 @@ ${PROJECTS_DATA.map(project => `[${project.number}] ${project.title} (${project.
 
 Type 'live' to open the crypto demo or 'repo' to browse all GitHub repositories!`,
 
-    cert: `Certification:
-[01] Gemini Certified University Student (Siswa Tersertifikasi Gemini)
-  - Authority   : Google for Education / Gemini University
-  - Issued Date : 17 October 2026
-  - Valid Until : 17 October 2029
-  - Focus       : Foundational AI, Gemini for productivity & adaptive learning, prompt engineering.`,
+    cert: CERTIFICATIONS_DATA.map(cert => [
+      `${cert.title} (${cert.nativeTitle})`,
+      `${cert.credentialType} · ${cert.issuer}`,
+      `Issued ${cert.issuedDate}${cert.validUntil ? ` · Valid until ${cert.validUntil}` : ''}`,
+      cert.desc
+    ].join('\n')).join('\n\n'),
 
-    skills: `Technical Core & Arsenal:
-  - Code Skills : React.js, JavaScript (ES6+), HTML5, CSS3, Responsive Web Design
-  - API & Data  : RESTful APIs, Asynchronous JS, JSON Data Parsing, API Integration
-  - Workflow    : Git, GitHub, VS Code, AI-Assisted Development (Prompt Engineering)
-  - Tools       : Canva, CapCut, Microsoft Office
-  - Languages   : Indonesian (Native), English (Intermediate)`,
+    skills: Array.from(document.querySelectorAll('#skills .skill-category-card'), card => {
+      const category = card.querySelector('.skill-cat-title').textContent.trim();
+      const items = Array.from(card.querySelectorAll('.skill-pill'), pill => pill.textContent.trim());
+      return `${category} - ${items.join(', ')}`;
+    }).join('\n'),
 
     edu: `Formal Education:
   1. Universitas Negeri Surabaya (UNESA) (2026 – Present)
@@ -900,7 +931,6 @@ Type 'live' to open the crypto demo or 'repo' to browse all GitHub repositories!
 
     contact: `Contact Channels:
   - Email    : nuradityasptra10@gmail.com (Copied to clipboard!)
-  - Phone    : 0812-2569-2403 / +62 812-2569-2403
   - Location : Surabaya, Jawa Timur, Indonesia
   - GitHub   : https://github.com/NurAditya-dev`,
 
@@ -983,12 +1013,16 @@ function initCommandPalette() {
 
   let selectedIndex = 0;
   let currentFiltered = [];
+  const skillKeywords = Array.from(document.querySelectorAll('#skills .skill-cat-title, #skills .skill-pill'),
+    element => element.textContent.trim().toLowerCase());
 
   function renderList(query = '') {
     list.innerHTML = '';
-    currentFiltered = COMMAND_ACTIONS.filter(item => 
-      item.label.toLowerCase().includes(query.toLowerCase()) || 
-      item.group.toLowerCase().includes(query.toLowerCase())
+    const term = query.trim().toLowerCase();
+    currentFiltered = COMMAND_ACTIONS.filter(item =>
+      item.label.toLowerCase().includes(term) ||
+      item.group.toLowerCase().includes(term) ||
+      (item.id === 'nav-skills' && skillKeywords.some(keyword => keyword.includes(term)))
     );
 
     if (currentFiltered.length === 0) {
@@ -1193,11 +1227,6 @@ function copyEmailToClipboard() {
   copyText(email, 'Email copied to clipboard: nuradityasptra10@gmail.com');
 }
 
-function copyPhoneToClipboard() {
-  const phone = '0812-2569-2403';
-  copyText(phone, 'Phone number copied to clipboard: 0812-2569-2403');
-}
-
 function copyText(text, successMessage) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(() => {
@@ -1224,7 +1253,7 @@ function fallbackCopy(text, successMessage) {
   document.body.removeChild(temp);
 }
 
-function showToast(message) {
+function showToast(message, id) {
   let container = document.getElementById('toast-container');
   if (!container) {
     container = document.createElement('div');
@@ -1235,6 +1264,10 @@ function showToast(message) {
 
   const toast = document.createElement('div');
   toast.className = 'toast';
+  if (id) {
+    document.getElementById(id)?.remove();
+    toast.id = id;
+  }
   toast.innerHTML = `<i data-lucide="check-circle-2" style="width:16px;height:16px;flex-shrink:0;"></i> <span>${message}</span>`;
   container.appendChild(toast);
   initLucideIcons();

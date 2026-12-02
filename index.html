@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nur Aditya Saputra &mdash; Portfolio | Web Developer</title>
+  <title>Nur Aditya Saputra - Portfolio | Web Developer</title>
   <meta name="description" content="Personal portfolio of Nur Aditya Saputra - D4 Informatics Management student at UNESA, Web Developer specializing in React.js and RESTful API integration.">
   <meta name="author" content="Nur Aditya Saputra">
 
@@ -20,7 +20,24 @@
 <body>
 
   <!-- Ambient background elements -->
-  <div class="nyc-scene" aria-hidden="true">
+  <div class="nyc-scene" aria-hidden="true" style="--night-grade: url(#waterfront-night)">
+    <svg width="0" height="0" focusable="false" style="position:absolute">
+      <defs>
+        <!-- Color grading only: each output pixel comes from the same photo coordinate. -->
+        <filter id="waterfront-night" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="gamma" amplitude="1" exponent="2" offset="0"/>
+            <feFuncG type="gamma" amplitude="1" exponent="2" offset="0"/>
+            <feFuncB type="gamma" amplitude="1" exponent="2" offset="0"/>
+          </feComponentTransfer>
+          <feColorMatrix type="matrix" values="
+            0.85 -0.27 -0.14 0 0.070
+            0.30  0.26 -0.14 0 0.045
+            0.04  0.09  0.30 0 0.055
+            0     0     0    1 0"/>
+        </filter>
+      </defs>
+    </svg>
     <div class="nyc-view">
       <div class="nyc-bank"></div>
       <div class="nyc-river"><canvas class="nyc-water"></canvas></div>
@@ -87,7 +104,7 @@
       <div class="hero-header">
         <div class="status-pill">
           <span class="dot"></span>
-          <span id="hero-greeting-text">Hello</span> &mdash; <span id="hero-live-time">Loading local time...</span>
+          <span id="hero-greeting-text">Hello</span> - <span id="hero-live-time">Loading local time...</span>
         </div>
 
         <h1 class="hero-title">
@@ -107,14 +124,6 @@
           <div class="meta-item">
             <i data-lucide="graduation-cap" style="width:15px;height:15px;"></i>
             <span>UNESA (D4 Manajemen Informatika)</span>
-          </div>
-          <div class="meta-item">
-            <i data-lucide="code-2" style="width:15px;height:15px;"></i>
-            <span>React.js · RESTful API · JavaScript · CSS</span>
-          </div>
-          <div class="meta-item">
-            <i data-lucide="award" style="width:15px;height:15px;"></i>
-            <span>Gemini Certified by Google for Education</span>
           </div>
         </div>
 
@@ -166,13 +175,13 @@
         <div>
           <div class="section-tag">02. Career & Background</div>
           <h2 class="section-title">Experience & Education</h2>
-          <p class="section-desc">Educational qualifications, competitive olympiad achievements, and leadership experience.</p>
+          <p class="section-desc">Education, competition participation, and leadership experience.</p>
         </div>
 
         <div class="timeline-tabs">
           <button class="timeline-tab-btn active" data-tab="experience">Work & Organization</button>
           <button class="timeline-tab-btn" data-tab="education">Education</button>
-          <button class="timeline-tab-btn" data-tab="olympiad">Olympiad & Achievements</button>
+          <button class="timeline-tab-btn" data-tab="olympiad">Competitions & Achievements</button>
         </div>
       </div>
 
@@ -186,9 +195,9 @@
     <section class="section" id="certifications">
       <div class="section-header">
         <div>
-          <div class="section-tag">03. Verified Credentials</div>
-          <h2 class="section-title">Certifications & Training</h2>
-          <p class="section-desc">Professional certifications and verified credentials validating technical competencies, industry standards, and continuous learning.</p>
+          <div class="section-tag">03. Credentials</div>
+          <h2 class="section-title">Certifications & Competitions</h2>
+          <p class="section-desc">Professional certifications and projects submitted to competitions.</p>
         </div>
       </div>
 
@@ -214,7 +223,6 @@
             <i data-lucide="code" style="width:18px;height:18px;"></i>
             Code Skills
           </h3>
-          <p class="skill-cat-desc">Core web programming languages and frontend architecture.</p>
           <div class="skill-items">
             <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> React.js</span>
             <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> JavaScript (ES6+)</span>
@@ -222,6 +230,23 @@
             <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> CSS3</span>
             <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> Responsive Web Design</span>
             <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> Component Architecture</span>
+            <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> TypeScript</span>
+            <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> Python</span>
+            <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> Java</span>
+          </div>
+        </div>
+
+        <div class="skill-category-card">
+          <h3 class="skill-cat-title">
+            <i data-lucide="layers" style="width:18px;height:18px;"></i>
+            Frameworks &amp; Runtimes
+          </h3>
+          <div class="skill-items">
+            <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> Next.js</span>
+            <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> Tailwind CSS</span>
+            <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> Node.js</span>
+            <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> FastAPI</span>
+            <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> Streamlit</span>
           </div>
         </div>
 
@@ -231,13 +256,17 @@
             <i data-lucide="database" style="width:18px;height:18px;"></i>
             API & Data
           </h3>
-          <p class="skill-cat-desc">Dynamic data streaming and external service integrations.</p>
           <div class="skill-items">
             <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> RESTful APIs</span>
             <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> API Integration</span>
             <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> Asynchronous JavaScript</span>
             <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> JSON Data Parsing</span>
             <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> Dynamic State Management</span>
+            <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> Supabase</span>
+            <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> MySQL</span>
+            <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> PostgreSQL</span>
+            <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> Redis</span>
+            <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> SQLite</span>
           </div>
         </div>
 
@@ -247,7 +276,6 @@
             <i data-lucide="git-branch" style="width:18px;height:18px;"></i>
             Workflow & AI Development
           </h3>
-          <p class="skill-cat-desc">Modern developer tooling and AI-accelerated programming.</p>
           <div class="skill-items">
             <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> Git</span>
             <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> GitHub</span>
@@ -264,11 +292,14 @@
             <i data-lucide="wrench" style="width:18px;height:18px;"></i>
             Tools & Software
           </h3>
-          <p class="skill-cat-desc">Productivity applications and multimedia design software.</p>
           <div class="skill-items">
             <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> Canva</span>
             <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> CapCut</span>
             <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> Microsoft Office</span>
+            <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> Vite</span>
+            <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> Vercel</span>
+            <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> Google Cloud</span>
+            <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> Android Studio</span>
           </div>
         </div>
 
@@ -278,7 +309,6 @@
             <i data-lucide="languages" style="width:18px;height:18px;"></i>
             Languages
           </h3>
-          <p class="skill-cat-desc">Communication proficiency and language capability.</p>
           <div class="skill-items">
             <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> Indonesian (Native)</span>
             <span class="skill-pill"><i data-lucide="check" style="width:12px;height:12px;"></i> English (Intermediate)</span>
@@ -351,19 +381,6 @@
                   <span class="contact-val" id="display-email">nuradityasptra10@gmail.com</span>
                 </div>
                 <button class="btn btn-sm btn-secondary copy-btn" onclick="copyEmailToClipboard()" title="Copy email">
-                  <i data-lucide="copy" style="width:14px;height:14px;"></i>
-                  <span>Copy</span>
-                </button>
-              </div>
-
-              <!-- Phone -->
-              <div class="contact-detail-row">
-                <div class="contact-detail-icon"><i data-lucide="phone" style="width:16px;height:16px;"></i></div>
-                <div class="contact-detail-text">
-                  <span class="contact-label">Phone / WhatsApp</span>
-                  <a href="https://wa.me/6281225692403" target="_blank" rel="noopener" class="contact-val link-hover">0812-2569-2403</a>
-                </div>
-                <button class="btn btn-sm btn-secondary copy-btn" onclick="copyPhoneToClipboard()" title="Copy phone">
                   <i data-lucide="copy" style="width:14px;height:14px;"></i>
                   <span>Copy</span>
                 </button>

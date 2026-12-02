@@ -1,6 +1,7 @@
 /* The whole document shares one view of the waterfront, including the footer. */
 .nyc-scene {
-  --city-photo: url("../assets/images/manhattan-night-wide.webp");
+  --city-photo: url("../assets/images/manhattan-day-wide.webp");
+  --photo-grade: var(--night-grade);
   --ink: 8, 16, 28;
   --veil-left: .94;
   --veil-middle: .83;
@@ -12,18 +13,18 @@
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background: #111f34 var(--city-photo) 72% center / cover no-repeat;
+  background-color: #19283c;
 }
 
 [data-theme="light"] .nyc-scene {
-  --city-photo: url("../assets/images/manhattan-day-wide.webp");
+  --photo-grade: none;
+  background-color: #d5e3ed;
   --ink: 243, 247, 249;
   --veil-left: .97;
   --veil-middle: .90;
   --veil-reading: .79;
   --veil-right: .06;
   --veil-bottom: .42;
-  background-color: #d5e3ed;
 }
 
 .nyc-scene::after {
@@ -43,8 +44,15 @@
   visibility: hidden;
 }
 
-.nyc-scene[data-ready] { background-image: none; }
 .nyc-scene[data-ready] .nyc-view { visibility: visible; }
+
+.nyc-scene:not([data-ready])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--city-photo) 72% center / cover no-repeat;
+  filter: var(--photo-grade);
+}
 
 .nyc-bank, .nyc-river {
   position: absolute;
@@ -52,11 +60,12 @@
   right: 0;
   background-image: var(--city-photo);
   background-repeat: no-repeat;
+  filter: var(--photo-grade);
 }
 
 /* Let the portfolio restore its saved theme before requesting the photograph. */
 @media (scripting: enabled) {
-  .nyc-scene:not([data-ready]),
+  .nyc-scene:not([data-ready])::before,
   .nyc-scene:not([data-ready]) :is(.nyc-bank, .nyc-river) { background-image: none; }
 }
 
@@ -101,8 +110,9 @@
 [data-theme="light"] :is(.hero-bio, .section-desc) { color: #304153; }
 
 @media (orientation: portrait) {
-  .nyc-scene { --city-photo: url("../assets/images/manhattan-night-portrait.webp"); }
-  [data-theme="light"] .nyc-scene { --city-photo: url("../assets/images/manhattan-day-portrait.webp"); }
+  .nyc-scene {
+    --city-photo: url("../assets/images/manhattan-day-portrait.webp");
+  }
   .nyc-bridge { width: 69%; right: -14%; }
 }
 

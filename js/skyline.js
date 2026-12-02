@@ -173,7 +173,7 @@
     const scene = document.querySelector('.nyc-scene');
     if (!scene) return;
     const view = scene.querySelector('.nyc-view');
-    const bank = scene.querySelector('.nyc-bank');
+    const river = scene.querySelector('.nyc-river');
     const water = scene.querySelector('.nyc-water');
     const bridge = scene.querySelector('.nyc-bridge');
     const ctx = water.getContext('2d');
@@ -217,7 +217,7 @@
       scene.dataset.ready = '';
       daylight = document.documentElement.dataset.theme === 'light';
       paintBridge(bridge, daylight);
-      const url = getComputedStyle(bank).backgroundImage.slice(4, -1).replace(/^["']|["']$/g, '');
+      const url = getComputedStyle(river).backgroundImage.slice(4, -1).replace(/^["']|["']$/g, '');
       if (!photo || photo.src !== url) {
         photo = new Image();
         photo.src = url;
