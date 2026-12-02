@@ -118,6 +118,16 @@ const TIMELINE_DATA = {
       ]
     },
     {
+      role: 'Third Place in Basketball - PORKAB Brebes 2024',
+      company: 'Brebes Regency Games · KONI Kabupaten Brebes',
+      period: '12-17 December 2024',
+      desc: 'I competed in basketball at Pekan Olahraga Kabupaten Brebes, where my team earned a third-place medal.',
+      points: [
+        'Playing under pressure taught me to give teammates clear, timely information and listen to their calls.',
+        'When a play changed, I learned to adjust my next move to what the team needed.'
+      ]
+    },
+    {
       role: 'National Science Olympiad (OSN) in Informatics',
       company: 'Regency/City Level Participant (Tingkat Kabupaten/Kota)',
       period: 'SMA Negeri 1 Ketanggungan',
