@@ -90,14 +90,6 @@
   height: 100%;
 }
 
-.nyc-bridge {
-  position: absolute;
-  right: -6%;
-  top: var(--bank-y);
-  width: clamp(320px, 46%, 920px);
-  height: auto;
-  transform: translate(var(--bridge-x, 0px), calc(-54.5% + var(--bridge-y, 0px)));
-}
 
 /* Exposed text sits directly over the photograph; cards keep their own palette. */
 .hero-title .text-muted, .hero-meta, .section-tag, .footer-inner {
@@ -113,7 +105,6 @@
   .nyc-scene {
     --city-photo: url("../assets/images/manhattan-day-portrait.webp");
   }
-  .nyc-bridge { width: 69%; right: -14%; }
 }
 
 @media (max-width: 820px) {

@@ -183,10 +183,8 @@ const COMMAND_ACTIONS = [
   { id: 'nav-olympiad', label: 'Olympiad: National Science Olympiad (OSN) in Informatics', group: 'Honors', icon: 'award', action: () => { scrollToSection('experience'); document.querySelector('[data-tab="olympiad"]')?.click(); } },
   { id: 'nav-certifications', label: 'Certifications & Competitions', group: 'Certifications', icon: 'award', action: () => scrollToSection('certifications') },
   { id: 'nav-kartika', label: 'Kartika Cyber Hackathon 2026 · CogniShield (1120 Team)', group: 'Certifications', icon: 'award', action: () => {
-    if (document.getElementById('kartika-2026')?.hidden) {
-      document.querySelector('#certifications [data-filter="competition"]').click();
-    }
-    scrollToSection('kartika-2026');
+    document.querySelector('#certifications [data-filter="competition"]').click();
+    scrollToSection('certifications');
   } },
   { id: 'nav-skills', label: 'Technical Skills & Arsenal', group: 'Skills', icon: 'cpu', action: () => scrollToSection('skills') },
   { id: 'nav-terminal', label: 'Open Developer Terminal (Interactive CLI)', group: 'Navigation', icon: 'terminal', action: () => scrollToSection('terminal') },
@@ -208,9 +206,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initLiveClock();
   initMobileMenu();
   initProjectsGrid();
-  initProjectFilter();
+  initCategoryFilter('projects-grid');
   initTimeline();
   initCertifications();
+  initCategoryFilter('certifications-container');
   initInteractiveTerminal();
   initCommandPalette();
   initModals();
@@ -464,34 +463,78 @@ function initProjectsGrid() {
   initLucideIcons();
 }
 
-function initProjectFilter() {
-  const filterBtns = document.querySelectorAll('#projects .filter-btn');
-  const cards = document.querySelectorAll('.project-card');
+function initCategoryFilter(id) {
+  const results = document.getElementById(id);
+  if (!results) return;
+  initResultTabs(results, category => {
+    for (const card of results.children) {
+      card.hidden = category !== 'all' && card.dataset.category !== category;
+    }
+  });
+}
 
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+function initResultTabs(results, render) {
+  const bar = results.closest('section').querySelector('.filter-tabs, .timeline-tabs');
+  const buttons = Array.from(bar.querySelectorAll('button'));
+  let selected = bar.querySelector('.active');
+  let motion;
+  let resize;
 
-      const filter = btn.getAttribute('data-filter');
+  function positionIndicator() {
+    bar.style.setProperty('--tab-x', selected.offsetLeft + 'px');
+    bar.style.setProperty('--tab-y', selected.offsetTop + 'px');
+    bar.style.setProperty('--tab-width', selected.offsetWidth + 'px');
+    bar.style.setProperty('--tab-height', selected.offsetHeight + 'px');
+  }
 
-      cards.forEach(card => {
-        const cat = card.getAttribute('data-category');
-        if (filter === 'all' || cat === filter || filter === 'react') {
-          card.style.display = 'flex';
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(8px)';
-          setTimeout(() => {
-            card.style.transition = 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)';
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-          }, 30);
-        } else {
-          card.style.display = 'none';
-        }
+  const observer = new ResizeObserver(positionIndicator);
+  observer.observe(bar);
+  buttons.forEach(button => {
+    observer.observe(button, { box: 'border-box' });
+    button.setAttribute('aria-controls', results.id);
+    button.setAttribute('aria-pressed', String(button === selected));
+    button.addEventListener('click', () => {
+      if (button === selected) return;
+      selected.classList.remove('active');
+      selected.setAttribute('aria-pressed', 'false');
+      selected = button;
+      selected.classList.add('active');
+      selected.setAttribute('aria-pressed', 'true');
+      positionIndicator();
+
+      const category = button.dataset.filter || button.dataset.tab;
+      const initialOpacity = getComputedStyle(results).opacity;
+      const initialHeight = results.getBoundingClientRect().height;
+      motion?.cancel();
+      resize?.cancel();
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !results.animate) {
+        render(category);
+        return;
+      }
+
+      motion = results.animate([{ opacity: initialOpacity }, { opacity: 0 }], {
+        duration: 110, easing: 'ease-in', fill: 'forwards'
       });
+      motion.onfinish = () => {
+        if (selected !== button) return;
+        motion.cancel();
+        render(category);
+        const nextHeight = results.getBoundingClientRect().height;
+        if (nextHeight !== initialHeight) {
+          resize = results.animate([
+            { height: initialHeight + 'px', overflow: 'clip' },
+            { height: nextHeight + 'px', overflow: 'clip' }
+          ], { duration: 260, easing: 'ease-out' });
+        }
+        motion = results.animate([
+          { opacity: 0, transform: 'translateY(7px)' },
+          { opacity: 1, transform: 'translateY(0)' }
+        ], { duration: 230, easing: 'ease-out' });
+      };
     });
   });
+  positionIndicator();
+  bar.classList.add('sliding-tabs');
 }
 
 /* ===================================================================
@@ -499,7 +542,6 @@ function initProjectFilter() {
    =================================================================== */
 function initTimeline() {
   const container = document.getElementById('timeline-items-container');
-  const tabBtns = document.querySelectorAll('.timeline-tab-btn');
   if (!container) return;
 
   function render(type) {
@@ -534,14 +576,7 @@ function initTimeline() {
   // Initial render
   render('experience');
 
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      tabBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const target = btn.getAttribute('data-tab');
-      render(target);
-    });
-  });
+  initResultTabs(container, render);
 }
 
 /* ===================================================================
@@ -606,20 +641,6 @@ function initCertifications() {
     `;
 
     container.appendChild(card);
-  });
-
-  const filters = document.querySelectorAll('#certifications .filter-btn');
-  filters.forEach(button => {
-    button.addEventListener('click', () => {
-      const category = button.dataset.filter;
-      for (const card of container.children) {
-        card.hidden = category !== 'all' && card.dataset.category !== category;
-      }
-      for (const filter of filters) {
-        filter.classList.toggle('active', filter === button);
-        filter.setAttribute('aria-pressed', String(filter === button));
-      }
-    });
   });
 
   initLucideIcons();

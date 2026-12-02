@@ -2,180 +2,12 @@
 (() => {
   'use strict';
 
-  // The reference bridge uses two stone towers, parabolic main cables and vertical
-  // suspenders. Draw that geometry once per theme/size, in an oblique perspective.
-  function paintBridge(canvas, daylight) {
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    const width = Math.min(1400, Math.ceil(canvas.clientWidth * (window.devicePixelRatio || 1)));
-    if (!width) return;
-    const palette = daylight ? 'day' : 'night';
-    if (canvas.width === width && canvas.dataset.palette === palette) return;
-    canvas.dataset.palette = palette;
-    canvas.width = width;
-    canvas.height = Math.round(width * 236 / 700);
-    ctx.setTransform(width / 700, 0, 0, canvas.height / 236, 0, 0);
-
-    const stone = daylight ? '#a8977f' : '#454853';
-    const shadow = daylight ? '#736c65' : '#242e40';
-    const trim = daylight ? '#cfbd9e' : '#777069';
-    const steel = daylight ? '#4e5b60' : '#303949';
-    const glint = daylight ? '#a6a49b' : '#bea47d';
-    function line(x1, y1, x2, y2, color, thickness) {
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.strokeStyle = color;
-      ctx.lineWidth = thickness;
-      ctx.stroke();
-    }
-    const deck = x => 101 + x * .067;
-    const far = 156, near = 532;
-    function cable(x) {
-      if (x < far) return 64 + 36 * ((far - x) / far) ** 1.45;
-      if (x > near) return 18 + 112 * ((x - near) / (750 - near)) ** .85;
-      const t = (x - far) / (near - far);
-      return 64 * (1 - t) + 18 * t + 4 * t * (1 - t) * 66;
-    }
-    function suspension(offset, color) {
-      ctx.beginPath();
-      for (let x = -4; x <= 706; x += 2) {
-        const y = cable(x) + offset;
-        if (x === -4) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 1.3;
-      ctx.stroke();
-      for (let x = 2; x < 704; x += 6 + x / 100) {
-        line(x, cable(x) + offset, x, deck(x) + offset, color, .55);
-      }
-    }
-    function tower(x, top, scale) {
-      ctx.save();
-      ctx.translate(x, top);
-      ctx.scale(scale, scale);
-      const outline = new Path2D();
-      outline.moveTo(-19, 4);
-      outline.lineTo(19, 0);
-      outline.lineTo(20, 138);
-      outline.lineTo(-21, 136);
-      outline.closePath();
-      // Paired pointed Gothic portals. The skyline shows through the openings.
-      for (const mid of [-9, 8]) {
-        outline.moveTo(mid - 5.5, 102);
-        outline.lineTo(mid - 5.5, 47);
-        outline.quadraticCurveTo(mid - 5.5, 38, mid, 29);
-        outline.quadraticCurveTo(mid + 5.5, 36, mid + 5.5, 46);
-        outline.lineTo(mid + 5.5, 102);
-        outline.closePath();
-      }
-      const face = ctx.createLinearGradient(-21, 0, 22, 8);
-      face.addColorStop(0, trim);
-      face.addColorStop(.24, stone);
-      face.addColorStop(.78, stone);
-      face.addColorStop(1, shadow);
-      ctx.fillStyle = face;
-      ctx.fill(outline, 'evenodd');
-      ctx.save();
-      ctx.clip(outline, 'evenodd');
-      for (let y = 5; y < 139; y += 3.5) {
-        line(-22, y + 3, 21, y - 1, shadow, .4);
-        for (let joint = -19 + (Math.round(y / 3.5) % 2) * 3; joint < 23; joint += 7) {
-          const row = y + 1 - joint * .09;
-          line(joint, row, joint, row + 3, shadow, .35);
-          ctx.fillStyle = Math.sin(y * 17 + joint * 11) > 0 ? '#ffffff12' : '#17203315';
-          ctx.fillRect(joint + .5, row + .4, 6.2, 2.6);
-        }
-      }
-      ctx.restore();
-      ctx.fillStyle = shadow;
-      ctx.beginPath();
-      ctx.moveTo(19, 0);
-      ctx.lineTo(26, 4);
-      ctx.lineTo(27, 135);
-      ctx.lineTo(20, 138);
-      ctx.fill();
-      // Raised archivolts and narrow pilasters catch the light above the deck.
-      for (const mid of [-9, 8]) {
-        ctx.beginPath();
-        ctx.moveTo(mid - 6.6, 100);
-        ctx.lineTo(mid - 6.6, 46);
-        ctx.quadraticCurveTo(mid - 6.6, 36, mid, 26);
-        ctx.quadraticCurveTo(mid + 6.6, 35, mid + 6.6, 45);
-        ctx.lineTo(mid + 6.6, 99);
-        ctx.lineWidth = 1.4;
-        ctx.strokeStyle = trim;
-        ctx.stroke();
-      }
-      for (const pier of [-19, -.5, 17]) {
-        line(pier, 9, pier - .8, 101, trim, 1);
-        ctx.fillStyle = stone;
-        ctx.fillRect(pier - 1, 1 - pier * .1, 3, 6);
-      }
-      for (const y of [3, 9, 19, 105, 125]) {
-        line(-20, y + 4, 20, y, trim, 1.6);
-        line(20, y, 26, y + 4, shadow, 1.8);
-      }
-      ctx.fillStyle = shadow;
-      ctx.fillRect(-24, 135, 53, 4);
-      ctx.restore();
-    }
-
-    suspension(-2.5, steel);
-    tower(far, 64, .54);
-    tower(near, 18, 1.18);
-    // The radiating stays are characteristic of the Brooklyn Bridge.
-    for (const [x, top, reach] of [[far, 66, 72], [near, 20, 155]]) {
-      for (let step = 1; step <= 5; step++) {
-        for (const side of [-1, 1]) {
-          const end = x + side * reach * step / 5;
-          line(x, top, end, deck(end), steel, .65);
-        }
-      }
-    }
-    suspension(0, glint);
-    for (let x = -4; x < 705; x += 8) {
-      line(x, deck(x), x + 4, deck(x + 4) + 4, steel, .9);
-      line(x + 4, deck(x + 4) + 4, x + 8, deck(x + 8), steel, .9);
-    }
-    line(0, deck(0) + 5, 700, deck(700) + 5, steel, 2.4);
-    line(0, deck(0), 700, deck(700), shadow, 2);
-    line(0, deck(0) - 1, 700, deck(700) - 1, glint, .9);
-    if (!daylight) {
-      ctx.fillStyle = '#f3cc91';
-      for (let x = 4; x < 700; x += 13) {
-        ctx.beginPath();
-        ctx.arc(x, cable(x), .75, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    // Reflect the piers and deck about their receding waterline. Gaps between
-    // bands let the photographed river texture break up the reflection.
-    const reflected = document.createElement('canvas');
-    reflected.width = canvas.width;
-    reflected.height = canvas.height;
-    const mirror = reflected.getContext('2d');
-    mirror.setTransform(width / 700, .201 * canvas.height / 236, 0,
-      -.72 * canvas.height / 236, 0, 206 * canvas.height / 236);
-    mirror.drawImage(canvas, 0, 0, 700, 236);
-    for (let row = 123; row < 236; row += 2.8) {
-      const band = Math.min(1.8, 236 - row);
-      ctx.globalAlpha = (daylight ? .26 : .20) * (1 - (row - 123) / 160);
-      ctx.drawImage(reflected, 0, row * canvas.height / 236, width, band * canvas.height / 236,
-        Math.sin(row * .87) * 1.6, row, 700, band);
-    }
-    ctx.globalAlpha = 1;
-  }
-
   function initWaterfront() {
     const scene = document.querySelector('.nyc-scene');
     if (!scene) return;
     const view = scene.querySelector('.nyc-view');
     const river = scene.querySelector('.nyc-river');
     const water = scene.querySelector('.nyc-water');
-    const bridge = scene.querySelector('.nyc-bridge');
     const ctx = water.getContext('2d');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const portrait = matchMedia('(orientation: portrait)');
@@ -216,7 +48,6 @@
       }
       scene.dataset.ready = '';
       daylight = document.documentElement.dataset.theme === 'light';
-      paintBridge(bridge, daylight);
       const url = getComputedStyle(river).backgroundImage.slice(4, -1).replace(/^["']|["']$/g, '');
       if (!photo || photo.src !== url) {
         photo = new Image();
@@ -273,8 +104,6 @@
         x += (targetX - x) * .23;
         y += (targetY - y) * .23;
         view.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0)';
-        bridge.style.setProperty('--bridge-x', (x * 1.7).toFixed(2) + 'px');
-        bridge.style.setProperty('--bridge-y', (y * .7).toFixed(2) + 'px');
         while (ripples.length && now - ripples[0].time >= 1600) ripples.shift();
         if (now - lastInput < 1500 || ripples.length) {
           drawWater(now);
@@ -317,8 +146,6 @@
       lastInput = -Infinity;
       ripples.length = 0;
       view.style.removeProperty('transform');
-      bridge.style.removeProperty('--bridge-x');
-      bridge.style.removeProperty('--bridge-y');
       measure();
     }
 

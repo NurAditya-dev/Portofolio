@@ -41,7 +41,6 @@
     <div class="nyc-view">
       <div class="nyc-bank"></div>
       <div class="nyc-river"><canvas class="nyc-water"></canvas></div>
-      <canvas class="nyc-bridge" width="700" height="236"></canvas>
     </div>
   </div>
   <div class="mouse-spotlight"></div>
@@ -156,7 +155,7 @@
         </div>
 
         <!-- Filter Tabs -->
-        <div class="filter-tabs">
+        <div class="filter-tabs" role="group" aria-label="Filter projects">
           <button class="filter-btn active" data-filter="all">All Projects</button>
           <button class="filter-btn" data-filter="webapp">Web App</button>
           <button class="filter-btn" data-filter="app">Application</button>
@@ -178,7 +177,7 @@
           <p class="section-desc">Education, competition participation, and leadership experience.</p>
         </div>
 
-        <div class="timeline-tabs">
+        <div class="timeline-tabs" role="group" aria-label="Experience categories">
           <button class="timeline-tab-btn active" data-tab="experience">Work & Organization</button>
           <button class="timeline-tab-btn" data-tab="education">Education</button>
           <button class="timeline-tab-btn" data-tab="olympiad">Competitions & Achievements</button>
