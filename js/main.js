@@ -168,6 +168,18 @@ const CERTIFICATIONS_DATA = [
       'Applied AI integration across Google ecosystem (Google Workspace & NotebookLM) to amplify academic and workflow productivity.',
       'Mastered effective prompt engineering techniques with precision, structured context, and academic integrity.'
     ]
+  },
+  {
+    id: 'porkab-basketball-2024',
+    category: 'competition',
+    title: 'PORKAB Brebes 2024 - Basketball',
+    nativeTitle: 'Pekan Olahraga Kabupaten Brebes',
+    issuer: 'KONI Kabupaten Brebes',
+    eventDates: '12-17 December 2024',
+    image: 'assets/images/porkab-brebes-basketball-2024.jpg',
+    credentialType: 'Third Place',
+    badgeText: 'Team Basketball',
+    desc: 'My basketball team placed third at the Brebes Regency Games. Playing for a shared result taught me to communicate quickly, adapt when a play changed, and support teammates under pressure.'
   }
 ];
 
@@ -595,10 +607,11 @@ function initCertifications() {
     card.id = cert.id;
     card.dataset.category = cert.category;
 
-    const previewAction = cert.pdf
-      ? `href="${cert.pdf}" target="_blank" rel="noopener"`
+    const previewFile = cert.pdf || (cert.id !== 'gemini-university' && cert.image);
+    const previewAction = previewFile
+      ? `href="${previewFile}" target="_blank" rel="noopener"`
       : 'type="button" onclick="openCertificateModal()"';
-    const previewTag = cert.pdf ? 'a' : 'button';
+    const previewTag = previewFile ? 'a' : 'button';
     const previewLabel = cert.pdf ? 'View Certificate (PDF)' : 'View Full Certificate';
 
     card.innerHTML = `
@@ -619,7 +632,7 @@ function initCertifications() {
             <i data-lucide="shield" style="width:12px;height:12px;"></i> ${cert.badgeText}
           </span>
           <span class="cert-badge">
-            <i data-lucide="calendar" style="width:12px;height:12px;"></i> ${cert.validUntil ? `Valid: ${cert.issuedDate} – ${cert.validUntil}` : cert.issuedDate}
+            <i data-lucide="calendar" style="width:12px;height:12px;"></i> ${cert.validUntil ? `Valid: ${cert.issuedDate} – ${cert.validUntil}` : cert.eventDates || cert.issuedDate}
           </span>
         </div>
 
@@ -634,10 +647,10 @@ function initCertifications() {
             <i data-lucide="zoom-in" style="width:14px;height:14px;"></i>
             <span>${previewLabel}</span>
           </${previewTag}>
-          <a href="${cert.repository || cert.image}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+          ${cert.repository || !previewFile ? `<a href="${cert.repository || cert.image}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
             <i data-lucide="external-link" style="width:14px;height:14px;"></i>
             <span>${cert.repository ? 'CogniShield on GitHub' : 'Open High-Res File'}</span>
-          </a>
+          </a>` : ''}
         </div>
       </div>
     `;
@@ -939,7 +952,7 @@ Type 'live' to open the crypto demo or 'repo' to browse all GitHub repositories!
     cert: CERTIFICATIONS_DATA.map(cert => [
       `${cert.title} (${cert.nativeTitle})`,
       `${cert.credentialType} · ${cert.issuer}`,
-      `Issued ${cert.issuedDate}${cert.validUntil ? ` · Valid until ${cert.validUntil}` : ''}`,
+      cert.eventDates || `Issued ${cert.issuedDate}${cert.validUntil ? ` · Valid until ${cert.validUntil}` : ''}`,
       cert.desc
     ].join('\n')).join('\n\n'),
 
