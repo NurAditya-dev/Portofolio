@@ -1403,6 +1403,7 @@ img {
 .form-textarea {
   min-height: 120px;
   resize: vertical;
+  transition-property: border-color, background-color, box-shadow;
 }
 
 /* ===================================================================

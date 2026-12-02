@@ -121,6 +121,7 @@
     }
 
     function pointer(event) {
+      if (event.buttons && document.activeElement?.id === 'contact-message') return;
       if (motion.matches || !event.isPrimary || !width) return;
       targetX = (0.5 - event.clientX / window.innerWidth) * 12;
       targetY = (0.5 - event.clientY / window.innerHeight) * 8;
@@ -150,7 +151,11 @@
     }
 
     measure();
-    new ResizeObserver(measure).observe(document.body);
+    // Content height affects scroll progress, not the viewport-sized water bitmap.
+    new ResizeObserver(() => {
+      scrollRange = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      positionBank();
+    }).observe(document.body);
     window.addEventListener('resize', measure, { passive: true });
     new MutationObserver(measure).observe(document.documentElement, {
       attributes: true, attributeFilter: ['data-theme']

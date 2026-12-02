@@ -320,11 +320,13 @@ function initMobileMenu() {
    =================================================================== */
 function initSpotlight() {
   window.addEventListener('pointermove', (e) => {
+    if (e.buttons && document.activeElement?.id === 'contact-message') return;
     document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
     document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
   });
 
   document.addEventListener('mousemove', (e) => {
+    if (e.buttons && document.activeElement?.id === 'contact-message') return;
     const cards = document.querySelectorAll('.project-card, .certificate-card, .skill-category-card, .contact-card-sub');
     cards.forEach(card => {
       const rect = card.getBoundingClientRect();
